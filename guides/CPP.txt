@@ -1,0 +1,50 @@
+C++ QUICK GUIDE                                 (Tab = next guide, q = close)
+
+HELLO WORLD
+  #include <iostream>
+  int main() {
+      std::cout << "Hello, world!\n";
+      return 0;
+  }
+  (using namespace std;  lets you drop the std:: prefix, fine for small programs)
+
+INPUT / OUTPUT
+  std::cout << "x = " << x << '\n';      std::cerr << "error\n";
+  int n;  std::cin >> n;                 reads one value, skips whitespace
+  std::string line;  std::getline(std::cin, line);    a whole line
+  #include <iomanip>   std::setprecision(2) << std::fixed   for decimals
+  Or use printf from <cstdio>, it works in C++ too.
+
+STRINGS AND CONTAINERS
+  #include <string>  std::string s = "hi";  s.size()  s + "!"  s == "hi"  s[0]
+  #include <vector>  std::vector<int> v = {1,2,3};  v.push_back(4);  v.size()
+  for (int x : v) { ... }          for (auto &x : v) x *= 2;
+  #include <map>     std::map<std::string,int> m;  m["a"] = 1;  m.count("a")
+  #include <unordered_map> (faster)   #include <set>   #include <array>
+  #include <algorithm>  std::sort(v.begin(), v.end());  std::find  std::reverse
+
+CLASSES
+  class Dog {
+  public:
+      Dog(std::string n) : name(n) {}            // constructor
+      void speak() const { std::cout << name << " woofs\n"; }
+  private:
+      std::string name;
+  };
+  Dog d("Rex");  d.speak();
+
+REFERENCES AND MEMORY
+  void inc(int &x) { x++; }                  pass by reference, no pointer needed
+  const std::string &s                        read-only reference, avoids copying
+  Prefer std::vector / std::string over malloc and char arrays.
+  Need heap objects?  #include <memory>  auto p = std::make_unique<Dog>("Rex");
+  (freed automatically. Avoid raw new/delete.)
+
+COMPILING
+  g++ -std=c++17 -Wall -Wextra -g -o prog prog.cpp
+  Add -std=c++17 (or c++20) to the compiler flags in Settings > CODE.
+  Handy sanitizer:  -fsanitize=address,undefined
+
+LOOK THINGS UP OFFLINE
+  sudo apt install cppreference-doc-en-html    (browse in a desktop browser)
+  man 3 printf still works for the C functions.

@@ -1,0 +1,120 @@
+C QUICK GUIDE                                   (Tab = next guide, q = close)
+
+HELLO WORLD
+  #include <stdio.h>
+
+  int main(void) {
+      printf("Hello, world!\n");      // \n = new line, you must add it yourself
+      return 0;                       // 0 = success
+  }
+
+PRINTING WITH printf     (the format codes are the part everyone forgets)
+  %d  int              printf("%d\n", 42);
+  %u  unsigned int     %ld long        %lld long long      %zu size_t
+  %f  float/double     %.2f  = 2 decimals       %8.3f = width 8, 3 decimals
+  %c  one char         %s  string              %p  pointer address
+  %x  hex  %o octal    %%  a literal percent sign
+  %5d right-align in 5 columns    %-5d left-align    %05d zero-pad
+  puts("text");        prints the text AND a newline
+  putchar('x');        one character
+  fprintf(stderr, "error: %s\n", msg);    prints to the error stream
+
+READING INPUT
+  int n;
+  scanf("%d", &n);                 // the & matters for numbers!
+  double x;  scanf("%lf", &x);     // %lf for double (but %f for printf)
+  char name[50];
+  scanf("%49s", name);             // one word, no & for arrays, 49 = size-1
+  fgets(line, sizeof line, stdin); // a whole line (keeps the \n)
+  line[strcspn(line, "\n")] = 0;   // strip that \n
+
+TYPES
+  char (1 byte)  short  int (usually 4)  long  long long   float  double
+  unsigned int   size_t (sizes/counts)   bool (needs #include <stdbool.h>)
+  #include <stdint.h>  gives exact sizes: int8_t uint8_t int32_t uint64_t ...
+  const int MAX = 10;     #define SIZE 100     (macro, no = and no ;)
+
+OPERATORS
+  + - * / %            (int / int is integer division: 7/2 = 3)
+  == != < > <= >=      && || !         & | ^ ~ << >>
+  x++  x--  x += 5     cond ? a : b
+
+CONTROL FLOW
+  if (x > 0) { ... } else if (x == 0) { ... } else { ... }
+  while (cond) { ... }          do { ... } while (cond);
+  for (int i = 0; i < n; i++) { ... }
+  switch (c) { case 'a': ...; break; default: ...; }
+  break;  continue;  return value;
+
+FUNCTIONS
+  int add(int a, int b) { return a + b; }       // define before use, or put a
+  int add(int a, int b);                        // prototype at the top
+  void hello(void) { ... }                      // returns nothing
+  C passes by VALUE. To change the caller's variable, pass a pointer:
+  void inc(int *p) { (*p)++; }     ...     inc(&x);
+
+ARRAYS AND STRINGS
+  int a[5] = {1,2,3,4,5};      a[0] is the first, a[4] the last. No bounds check!
+  int n = sizeof a / sizeof a[0];          number of elements (only where a is an array)
+  char s[] = "hi";             a string is chars ending in '\0' (so 3 bytes here)
+  #include <string.h>
+  strlen(s)  strcpy(dst,src)  strncpy  strcat  strcmp(a,b)==0 means equal
+  strncpy does not always add '\0'. snprintf(buf, sizeof buf, "%d", n) is safer.
+  NEVER compare strings with ==  (that compares addresses)
+  #include <ctype.h>  isdigit isalpha toupper tolower
+  #include <stdlib.h>  atoi("42")  strtol  atof  abs  rand() srand(time(NULL))
+
+POINTERS
+  int x = 5;
+  int *p = &x;      p holds the ADDRESS of x       &x = address of x
+  *p = 9;           *p = the thing p points to     now x is 9
+  p++ moves to the next int.   a[i] is the same as *(a + i)
+  NULL = points to nothing. Check before using:  if (p == NULL) ...
+
+STRUCTS
+  struct point { int x; int y; };
+  struct point a = { 1, 2 };   a.x = 5;   struct point *pa = &a;   pa->x = 7;
+  typedef struct { char name[30]; int age; } person;    person bob = {"Bob", 30};
+
+MEMORY (malloc / free)
+  #include <stdlib.h>
+  int *a = malloc(n * sizeof *a);
+  if (a == NULL) { perror("malloc"); return 1; }
+  ... use a[0] .. a[n-1] ...
+  free(a);   a = NULL;                  every malloc needs exactly one free
+  calloc(n, size) = zeroed memory      realloc(p, newsize) = resize
+
+FILES
+  FILE *f = fopen("data.txt", "r");        modes: "r" read  "w" write  "a" append
+  if (!f) { perror("fopen"); return 1; }
+  char line[256];
+  while (fgets(line, sizeof line, f)) printf("%s", line);
+  fprintf(f, "x=%d\n", x);                 fscanf(f, "%d", &n);
+  fclose(f);
+
+COMMAND-LINE ARGUMENTS
+  int main(int argc, char *argv[])   argv[0] = program name, argv[1] = first arg
+
+COMPILING (what F9 does for you)
+  gcc -Wall -Wextra -g -o prog prog.c           -lm if you use math.h (sqrt, pow)
+  gcc -Wall -g -fsanitize=address,undefined -o prog prog.c    <- great bug catcher
+  ./prog
+  Several files:  gcc -Wall -o prog main.c util.c     (or use a Makefile)
+
+DEBUGGING
+  gdb ./prog        break main | run | next | step | print x | bt | continue | quit
+  valgrind ./prog   finds leaks and bad memory use  (sudo apt install valgrind)
+
+COMMON MISTAKES
+  = instead of ==              if (x = 5)  assigns!
+  forgetting & in scanf        crashes or garbage
+  missing \n in printf         output appears late / glued together
+  off-by-one in loops          use i < n, not i <= n
+  using memory after free      or reading uninitialised variables
+  returning a pointer to a local variable (it is gone after the function ends)
+  "warning: implicit declaration" = you forgot an #include
+
+MORE HELP, OFFLINE (in the terminal pane)
+  man 3 printf      man 3 strlen      man 3 malloc      man 2 open
+  (sudo apt install manpages-dev  gives you all the C library pages)
+  man 7 ascii       man 3 qsort       man -k keyword    searches all pages

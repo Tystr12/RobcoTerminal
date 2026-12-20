@@ -1,0 +1,41 @@
+BASH QUICK GUIDE                                (Tab = next guide, q = close)
+
+  #!/bin/bash                       first line of a script
+  set -euo pipefail                 stop on errors, unset variables, pipe failures
+
+VARIABLES
+  name="Ty"            (no spaces around =)       echo "Hi $name"   echo "${name}_x"
+  files=(a b c)        echo "${files[0]}"  echo "${files[@]}"  echo "${#files[@]}"
+  $1 $2 ... arguments  $@ all of them  $# how many  $? last exit code  $0 script
+  read -p "Name: " name              ask the user
+  out=$(date +%F)                    command output into a variable
+
+QUOTING                  "double" expands $vars     'single' is literal
+  Always quote "$var" or filenames with spaces will break.
+
+TESTS
+  if [ -f file ]; then ...; elif [ -d dir ]; then ...; else ...; fi
+  -f file exists  -d directory  -z "$s" empty string  -n "$s" not empty
+  [ "$a" = "$b" ]  strings     [ "$n" -gt 5 ]  numbers: -eq -ne -lt -le -gt -ge
+  [[ $s == a* ]]   pattern match (bash)   &&  ||  !   work in [[ ]]
+  (( n > 5 ))      arithmetic test         n=$((n + 1))
+
+LOOPS
+  for f in *.txt; do echo "$f"; done
+  for i in {1..5}; do ...; done           for ((i=0;i<5;i++)); do ...; done
+  while read -r line; do echo "$line"; done < file.txt
+  case "$x" in a) ...;; b|c) ...;; *) ...;; esac
+
+FUNCTIONS
+  greet() { echo "Hello $1"; return 0; }      greet Ty
+
+PIPES AND REDIRECTS
+  cmd > file  (overwrite)   cmd >> file  (append)   cmd 2> err.log   cmd &> all.log
+  cmd1 | cmd2        grep -i text file     sort | uniq -c | sort -rn
+  cmd1 && cmd2 (only if 1 worked)   cmd1 || cmd2 (only if 1 failed)
+
+USEFUL
+  chmod +x script.sh && ./script.sh       bash -n script.sh   (syntax check)
+  bash -x script.sh                       (trace every command, great for debugging)
+  shellcheck script.sh                    (sudo apt install shellcheck - very good)
+  man bash     help read     help test

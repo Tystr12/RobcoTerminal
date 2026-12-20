@@ -1,0 +1,12 @@
+=============================================
+ THE UNOFFICIAL TERMINAL HACKER'S MANUAL v1.2
+=============================================
+1. Every word on the screen is the same length. One is the password.
+2. Pick a word. The terminal says how many letters are in the RIGHT
+   PLACE (the "likeness").
+3. Cross out every word that doesn't share exactly that many letters,
+   in the same places, with your guess.
+4. Brackets in the junk, like () [] {} <>, can remove a dud or reset
+   your attempts. Look for them before your last try!
+5. Out of attempts? You're locked out. Walk away. Come back later.
+-- typed up by a bored RobCo engineer

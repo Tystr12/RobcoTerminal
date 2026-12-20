@@ -1,0 +1,35 @@
+PYTHON QUICK GUIDE                              (Tab = next guide, q = close)
+
+  print("x =", x)   print(f"x = {x:.2f}")       f-strings: {value:format}
+  name = input("Name: ")          int(input()) for numbers
+  # comment        indentation (4 spaces) IS the syntax
+
+TYPES  int float str bool list tuple dict set None
+  x = [1, 2, 3]   x.append(4)  x[0]  x[-1]  x[1:3]  len(x)
+  d = {"a": 1}    d["b"] = 2   d.get("z", 0)   for k, v in d.items(): ...
+  s = "hello"     s.upper() s.split(",") " ".join(parts) s.strip() s.replace(a,b)
+
+CONTROL
+  if x > 0: ... elif x == 0: ... else: ...
+  for i in range(5): ...       for item in items: ...      while cond: ...
+  [x * 2 for x in nums if x > 0]        list comprehension
+  break  continue  pass
+
+FUNCTIONS AND CLASSES
+  def add(a, b=0): return a + b
+  class Dog:
+      def __init__(self, name): self.name = name
+      def speak(self): print(self.name, "woofs")
+
+FILES
+  with open("f.txt") as f:            for line in f: print(line.rstrip())
+  with open("out.txt", "w") as f:     f.write("text\n")
+  import json  json.load(f)  json.dump(obj, f)       import os, sys, subprocess
+
+ERRORS
+  try: ...  except ValueError as e: print(e)  finally: ...
+  python3 -u file.py    unbuffered output          python3 -m pdb file.py   debugger
+  The LAST line of a traceback is the real error. F11 jumps to the line.
+
+HELP
+  python3 -c "help(str)"     pydoc3 str.upper     python3 -m venv .venv
